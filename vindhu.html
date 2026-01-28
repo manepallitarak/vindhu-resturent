@@ -1,0 +1,1001 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> VINDHU RESTAURANTS </title>
+    
+    <style>
+        /* Basic body reset */
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background-color: #f0f0f0;
+            scroll-behavior: smooth;
+        }
+
+        /* Main header container */
+        .main-header {
+            height: 110px;
+            background-color: rgb(29, 201, 2);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 40px;
+            box-sizing: border-box;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        /* Logo styling */
+        .logo img {
+            width: 130px;
+            height: 80px;
+            margin-left: 20px;
+            border-radius: 30px;
+        }
+
+        /* Navigation menu list styling */
+        .main-nav ul {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            align-items: center;
+        }
+
+        .main-nav li {
+            margin-left: 30px;
+        }
+
+        .main-nav a {
+            text-decoration: none;
+            color: #333;
+            font-size: 16px;
+            padding: 8px 12px;
+            border-radius: 5px;
+            transition: background-color 0.3s ease;
+            cursor: pointer;
+        }
+
+        .main-nav a:hover, .main-nav a.active-nav {
+            background-color: #034400;
+            color: #ffffff;
+        }
+
+        /* Cart count badge */
+        #cart-count {
+            background-color: red;
+            color: white;
+            border-radius: 50%;
+            padding: 2px 8px;
+            font-size: 12px;
+            vertical-align: top;
+            margin-left: 2px;
+        }
+
+        /* Main content container */
+        #main-content {
+            display: block;
+        }
+        
+        /* Carousel styling */
+        .carousel-container {
+            width: 100vw; 
+            height: calc(100vh - 110px); 
+            overflow: hidden;
+            position: relative;
+        }
+
+        .image-slider {
+            display: flex;
+            transition: transform 0.5s ease-in-out;
+            height: 100%;
+        }
+
+        .image-slider img {
+            width: 100vw; 
+            height: 100%;
+            object-fit: cover; 
+            flex-shrink: 0;
+        }
+
+        /* Welcome Overlay CSS */
+        .welcome-overlay {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 5;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            background-color: rgba(0, 0, 0, 0.5);
+            border-radius: 15px;
+            width: 90%;
+            max-width: 800px;
+            box-sizing: border-box;
+        }
+
+        .welcome-overlay h1 {
+            font-size: 3.5rem;
+            margin: 0;
+            text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.8);
+        }
+
+        .welcome-overlay p {
+            font-size: 1.5rem;
+            margin: 15px 0 25px 0;
+            text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.8);
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 12px 25px;
+            font-size: 1rem;
+            font-weight: bold;
+            color: white;
+            background-color: rgb(29, 201, 2);
+            border: 2px solid white;
+            border-radius: 5px;
+            text-decoration: none;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        .cta-button:hover {
+            background-color: #034400;
+        }
+
+        .dots-container {
+            text-align: center;
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 10;
+        }
+
+        .dot {
+            height: 15px;
+            width: 15px;
+            margin: 0 5px;
+            background-color: rgba(255, 255, 255, 0.5); 
+            border: 2px solid white;
+            border-radius: 50%;
+            display: inline-block;
+            cursor: pointer;
+        }
+
+        .dot.active {
+            background-color: #fff;
+        }
+
+        /* Menu section styling */
+        #menu {
+            padding: 50px 20px;
+            text-align: center;
+        }
+        
+        #menu h2 {
+            font-size: 2.5rem;
+            margin-bottom: 40px;
+            color: #333;
+        }
+        
+        .menu-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        /* --- START: CSS FOR MENU CATEGORY HEADERS --- */
+        .menu-category-header {
+            grid-column: 1 / -1; /* Span the full width of the grid */
+            text-align: left;
+            font-size: 2rem;
+            color: rgb(29, 201, 2);
+            margin-top: 40px;
+            margin-bottom: 10px;
+            border-bottom: 2px solid #ddd;
+            padding-bottom: 10px;
+        }
+        /* --- END: CSS FOR MENU CATEGORY HEADERS --- */
+
+        .menu-item {
+            background-color: #ffffff;
+            border-radius: 15px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            text-align: left;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .menu-item:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+        }
+        
+        .menu-item img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+        
+        .menu-item-details {
+            padding: 20px;
+        }
+        
+        .menu-item h3 {
+            font-size: 1.25rem;
+            margin: 0 0 10px 0;
+        }
+        
+        .menu-item p {
+            font-size: 0.9rem;
+            color: #666;
+            margin-bottom: 15px;
+        }
+        
+        .price {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: rgb(29, 201, 2);
+        }
+        
+        .order-btn {
+            width: 100%;
+            padding: 10px;
+            margin-top: 15px;
+            border: none;
+            background-color: rgb(29, 201, 2);
+            color: white;
+            font-size: 1rem;
+            font-weight: bold;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+        
+        .order-btn:hover {
+            background-color: #034400;
+        }
+        
+        /* Orders Page CSS */
+        #orders-page {
+            display: none;
+            padding: 50px 20px;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        
+        #orders-page h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            color: #333;
+        }
+        
+        .order-item {
+            display: flex;
+            align-items: center;
+            background-color: #fff;
+            border-radius: 10px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+            padding: 15px;
+        }
+        
+        .order-item img {
+            width: 100px;
+            height: 100px;
+            object-fit: cover;
+            border-radius: 10px;
+            margin-right: 20px;
+        }
+        
+        .order-item-details {
+            flex-grow: 1;
+        }
+        
+        .order-item-details h3 {
+            margin: 0 0 10px 0;
+        }
+        
+        .remove-btn {
+            background-color: #ff4d4d;
+            color: white;
+            border: none;
+            padding: 8px 12px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+        
+        .remove-btn:hover {
+            background-color: #cc0000;
+        }
+        
+        .order-summary {
+            margin-top: 40px;
+            background-color: #fff;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            text-align: right;
+        }
+        
+        .order-summary h3 {
+            font-size: 1.8rem;
+            margin: 0 0 20px 0;
+        }
+        
+        .place-order-btn {
+            background-color: rgb(29, 201, 2);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+        
+        .place-order-btn:hover {
+            background-color: #034400;
+        }
+        
+        #empty-cart-message {
+            text-align: center;
+            font-size: 1.2rem;
+            color: #666;
+            padding: 40px;
+        }
+
+        /* Services Page CSS */
+        #services-page {
+            display: none;
+            padding: 50px 20px;
+            text-align: center;
+        }
+
+        #services-page h2 {
+            font-size: 2.5rem;
+            margin-bottom: 40px;
+            color: #333;
+        }
+
+        .services-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .service-item {
+            background-color: #fff;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .service-item:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+        }
+
+        .service-item img {
+            width: 80px;
+            height: 80px;
+            margin-bottom: 20px;
+        }
+
+        .service-item h3 {
+            font-size: 1.5rem;
+            color: #333;
+            margin-bottom: 15px;
+        }
+
+        .service-item p {
+            font-size: 1rem;
+            color: #666;
+            line-height: 1.6;
+        }
+
+        /* Contact Page CSS */
+        #contact-page {
+            display: none;
+            padding: 50px 20px;
+        }
+
+        #contact-page h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            color: #333;
+            margin-bottom: 40px;
+        }
+
+        .contact-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            max-width: 1200px;
+            margin: 0 auto;
+            align-items: start;
+        }
+
+        .contact-info, .contact-form {
+            background: #fff;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+
+        .contact-info h3, .contact-form h3 {
+            font-size: 1.8rem;
+            color: #333;
+            margin-top: 0;
+            margin-bottom: 20px;
+        }
+        
+        .contact-info p {
+            font-size: 1rem;
+            line-height: 1.8;
+            color: #666;
+        }
+
+        .contact-info strong {
+            color: #333;
+        }
+
+        .map-container {
+            margin-top: 20px;
+            height: 250px;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        
+        .map-container iframe {
+            width: 100%;
+            height: 100%;
+            border: 0;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: #333;
+        }
+
+        .form-group input, .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+            box-sizing: border-box;
+        }
+        
+        .submit-btn {
+            width: 100%;
+            padding: 15px;
+            background-color: rgb(29, 201, 2);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+        
+        .submit-btn:hover {
+            background-color: #034400;
+        }
+     
+        /* Footer CSS */
+        footer {
+            background-color: #1c1c1cb8;
+            color: #0413ec;
+            text-align: center;
+            padding: 20px 0;
+            margin-top: 40px;
+        }
+
+        /* --- START: MOBILE RESPONSIVE STYLES --- */
+        @media (max-width: 768px) {
+            /* Header & Navigation Adjustments */
+            .main-header {
+                flex-direction: column; /* Stack logo and nav vertically */
+                height: auto; /* Allow header to grow in height */
+                padding: 15px;
+            }
+
+            .logo img {
+                margin: 0 0 10px 0; /* Remove side margin, add bottom margin */
+            }
+
+            .main-nav ul {
+                flex-direction: column; /* Stack nav items vertically */
+                width: 100%;
+            }
+
+            .main-nav li {
+                margin: 5px 0; /* Replace side margin with vertical margin */
+                width: 100%;
+                text-align: center;
+            }
+
+            .main-nav a {
+                display: block; /* Make the entire link area tappable */
+                padding: 10px;
+            }
+
+            /* Welcome Overlay Text Scaling */
+            .welcome-overlay h1 {
+                font-size: 2rem;
+            }
+
+            .welcome-overlay p {
+                font-size: 1.1rem;
+            }
+            
+            /* Carousel height adjustment for the new dynamic header height */
+            .carousel-container {
+                height: 60vh;
+            }
+
+            /* General Section & Title Adjustments for more space */
+            #menu, #orders-page, #services-page, #contact-page {
+                padding: 40px 15px;
+            }
+
+            #menu h2, #orders-page h2, #services-page h2, #contact-page h2 {
+                font-size: 2rem;
+            }
+            
+            .menu-category-header {
+                font-size: 1.5rem;
+            }
+
+            /* Contact form stacks to a single column */
+            .contact-container {
+                grid-template-columns: 1fr;
+            }
+        }
+        /* --- END: MOBILE RESPONSIVE STYLES --- */
+
+    </style>
+</head>
+<body>
+
+    <header class="main-header">
+        <div class="logo">
+            <img src="images/vindhu-logo.png" alt="logo">
+        </div>
+        <nav class="main-nav">
+            <ul>
+                <li><a id="home-link" class="active-nav">HOME</a></li>
+                <li><a id="menu-link" href="#menu">MENU</a></li>
+                <li><a id="services-link">SERVICES</a></li>
+                <li><a id="orders-link">ORDERS<span id="cart-count">0</span></a></li>
+                <li><a id="contact-link">CONTACT</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <div id="main-content">
+        <div class="carousel-container">
+            <div class="image-slider">
+                <img src="images/back-ground-biriyani-pic.png" alt="Image 1">
+                <img src="images/role-stater-1.webp" alt="Image 2">
+                <img src="images/role-stater-2.jpg" alt="Image 3">
+                <img src="images/biriyani-image-role.jpg" alt="Image 4">
+                <img src="images/fied-ricce.jpg" alt="Image 5">
+            </div>
+
+            <div class="welcome-overlay">
+                <h1>Welcome to VINDHU RESTAURANTS</h1>
+                <p>Experience the Authentic Taste of India</p>
+                <a href="#menu" class="cta-button">View Our Menu</a>
+            </div>
+            
+            <div class="dots-container"></div>
+        </div>
+    
+        <section id="menu">
+            <h2>Our Delicious Menu</h2>
+            <div class="menu-container"></div>
+        </section>
+    </div>
+
+    <section id="orders-page">
+        <h2>Your Order Summary</h2>
+        <div id="order-items-container"></div>
+        <div id="empty-cart-message" style="display: none;">Your cart is empty.</div>
+        <div class="order-summary" style="display: none;">
+            <h3>Total: <span id="total-price">₹0.00</span></h3>
+            <button class="place-order-btn">Place Your Order</button>
+        </div>
+    </section>
+
+    <section id="services-page">
+        <h2>Our Services</h2>
+        <div class="services-container">
+            <div class="service-item">
+                <img src="images/14years.png" alt="Dine-In Icon">
+                <h3>Dine-In Experience</h3>
+                <p>Enjoy our authentic dishes in a warm and inviting atmosphere. Perfect for family dinners and casual outings.</p>
+            </div>
+            <div class="service-item">
+                <img src="images/delivery.jpg" alt="Delivery Icon">
+                <h3>Fast Home Delivery</h3>
+                <p>Get your favorite meals delivered hot and fresh to your doorstep. Order online or call us for quick service.</p>
+            </div>
+            <div class="service-item">
+                <img src="images/cattering.png" alt="Catering Icon">
+                <h3>Catering Services</h3>
+                <p>Planning an event? Let us cater for your weddings, corporate events, and parties with a customized menu.</p>
+            </div>
+             <div class="service-item">
+                <img src="images/partys-logo.jpg" alt="Private Parties Icon">
+                <h3>Private Parties</h3>
+                <p>Book our exclusive party hall for your special occasions. We provide tailored decorations and a dedicated staff.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact-page">
+        <h2>Contact Us</h2>
+        <div class="contact-container">
+            <div class="contact-info">
+                <h3>Get in Touch</h3>
+                <p><strong>Address:</strong><br>SR Nagar Main Rd, Sanjeeva Reddy Nagar Office Area, Sanjeeva Reddy Nagar, Hyderabad, Telangana 500038</p>
+                <p><strong>Phone:</strong><br><a href="tel:+918978972933">+91 89789 72933</a></p>
+                <p><strong>Email:</strong><br><a href="mailto:contact@vindhurestaurant.com">contact@vindhurestaurant.com</a></p>
+                <div class="map-container">
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3806.666997458145!2d78.4385983153934!3d17.42784598805282!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bcb97a063b7c2a7%3A0x6b8c2c8f6f5bde4!2sSR%20Nagar%20Main%20Rd%2C%20Sanjeeva%20Reddy%20Nagar%2C%20Hyderabad%2C%20Telangana%20500038!5e0!3m2!1sen!2sin!4v1678886400000!5m2!1sen!2sin" 
+                    allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                </div>
+            </div>
+            <div class="contact-form">
+                <h3>Feedback & Reviews</h3>
+                <form id="feedback-form">
+                    <div class="form-group">
+                        <label for="name">Your Name:</label>
+                        <input type="text" id="name" name="name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Your Email:</label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Your Feedback:</label>
+                        <textarea id="message" name="message" rows="6" required></textarea>
+                    </div>
+                    <button type="submit" class="submit-btn">Submit Feedback</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        
+        <img src="images/passport-size.png.JPG" alt="fotter image " style="width: 90px;height: 90px; border-radius:100px; ">
+        <p>THIS WEBSITE CREATED BY TARAK MANEPALLI</p>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            
+            // --- START: UPDATED MENU DATA WITH CATEGORIES ---
+            const menuData = [
+                {
+                    category: "Starters (Veg)",
+                    items: [
+                        { name: "Chilli Mushroom ", desc: "Fried pastry with a savory filling of spiced potatoes and peas.", price: 150, img: "https://www.thevellorekitchen.in/wp-content/uploads/2023/01/Chilli-Mushroom-Dry.jpg" },
+                        // { name: "Chilli panner ", desc: "Crispy cauliflower florets in a sweet and spicy sauce.", price: 180, img: "https://via.placeholder.com/300x200.png?text=Gobi+Manchurian" },
+                        { name: "Chilli Paneer Dry", desc: "Fried paneer cubes tossed in a spicy, sweet, and tangy sauce.", price: 230, img: "https://www.indianhealthyrecipes.com/wp-content/uploads/2022/02/chilli-paneer-recipe.jpg" },
+                        { name: "Veg Manchurian", desc: "Deep-fried vegetable balls in a savory Manchurian sauce.", price: 190, img: "https://araizrasoi.com/wp-content/uploads/2024/06/102.webp" },
+                        { name: "Paneer 65", desc: "Spicy, deep-fried paneer cubes tossed in a tangy yogurt-based sauce.", price: 220, img: "	https://static.toiimg.com/thumb/75490988.cms?imgsize=1561658&width=800&height=800" }
+                    ]
+                },
+                {
+                    category: "Starters (Non-Veg)",
+                    items: [
+                        { name: "Bengal Chiken", desc: "A popular Indo-Chinese appetizer of frenched chicken winglets.", price: 200, img: "https://cdn.tasteatlas.com/images/dishes/d66918ca533942aaa6fae760c513fe8e.jpg?w=600" },
+                        { name: "Spicy Fish Fry", desc: "Fish fillets marinated in a spicy blend and shallow fried.", price: 280, img: "	https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTg_jkRBlV-TQjXn56fggbgbgi4_j9H2kNmcQ&s" },
+                        { name: "Chicken 65", desc: "A spicy, deep-fried chicken dish originating from Chennai.", price: 240, img: "https://carameltintedlife.com/wp-content/uploads/2021/05/Chicken-65-500x500.jpg" },
+                        { name: "Fish Tikka", desc: "Boneless fish pieces marinated in yogurt and spices, grilled to perfection.", price: 340, img: "	https://www.funfoodfrolic.com/wp-content/uploads/2016/05/Fish-Tikka-Recipe.jpg" }
+                    ]
+                },
+                {
+                    category: "Main Carrys (Veg)",
+                    items: [
+                        { name: "Mushroom Carry", desc: "Cubes of paneer in a rich, creamy tomato and butter gravy.", price: 120, img: "https://www.yellowthyme.com/wp-content/uploads/2019/01/Insant-Pot-Mushroom-Masala-3-of-5.jpg" },
+                        { name: "Sambar", desc: "Classic Punjabi dish with whole black lentils, butter, and cream.", price: 80, img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQINEHNVdDVsNTpRqdW5hAx-rU9bf2ryEFVOQ&s" },
+                        { name: "Panner", desc: "A creamy vegetable curry with nine different vegetables and nuts.", price: 200, img: "https://www.kitchensanctuary.com/wp-content/uploads/2024/03/Paneer-Curry-square-FS.jpg" }
+                    ]
+                },
+                {
+                    category: "Main Carrys (Non-Veg)",
+                    items: [
+                        { name: "Mutton Carry", desc: "A flavorful lamb curry with a blend of intense spices.", price: 350, img: "https://myfoodstory.com/wp-content/uploads/2016/12/Easy-Mutton-Curry-4.jpg" },
+                        { name: "Chicken Carry", desc: "A spicy and tangy curry with fresh prawns and coconut milk.", price: 320, img: "https://www.whiskaffair.com/wp-content/uploads/2021/10/Andhra-Chicken-Curry-2-3.jpg" },
+                        { name: "Chicken bone less Carry", desc: "Grilled chicken simmered in a smooth, buttery, and creamy tomato gravy.", price: 320, img: "https://www.relishthebite.com/wp-content/uploads/2016/09/Madras_chickencurry-3.jpg" },
+                        { name: "Egg Carry", desc: "Boiled eggs in a rich, flavorful onion and tomato gravy.", price: 160, img: "https://cookingfromheart.com/wp-content/uploads/2021/07/Restaurant-Style-Egg-Curry-4.jpg" }
+                    ]
+                },
+                
+                {
+                    category: "veg  Biryani",
+                    items: [
+                        { name: "Mushroom Biriyani", desc: "Aromatic rice dish with basmati rice, spices, and marinated chicken.", price: 250, img: "https://www.cookwithkushi.com/wp-content/uploads/2015/09/best_quick_easy_veg_mushroom_biryani.jpg" },
+                        { name: "Veg Biriyani", desc: "Aromatic basmati rice cooked with a medley of fresh vegetables and spices.", price: 210, img: "https://www.madhuseverydayindian.com/wp-content/uploads/2022/11/easy-vegetable-biryani.jpg" },
+                        { name: "Veg Fried Rice", desc: "Cooked rice stir-fried with fresh vegetables and sauces.", price: 150, img: "https://www.kannammacooks.com/wp-content/uploads/schezwan-veg-fried-rice-1.jpg" },
+                        { name: "Jeera Rice", desc: "Fluffy basmati rice tempered with cumin seeds and aromatic spices.", price: 130, img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTslV5t4e_RkCvrDC8KC9TK5bGXep1TrXtK7A&s" }
+                    ]
+                },
+               
+                {
+                    category: "Non Veg Biryani",
+                    items: [
+                        { name: "Chicken Dum Biriyani", desc: "Soft paneer discs soaked in chilled, creamy, and sweetened milk.", price: 90, img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT3Of5B1XVgVXP7TajFX6w0Hf50V2L4cMmQdA&s" },
+                        { name: "Chicken Fry Pice Biriyani", desc: "Soft paneer discs soaked in chilled, creamy, and sweetened milk.", price: 90, img: "https://www.sugarspicenmore.com/wp-content/uploads/2020/12/Boneless-Chicken-Biryani-5-500x500.jpg" },
+                        { name: "Chicken Mogali Biriyani ", desc: "Soft, k milk-solid balls soaked in sugar syrup.", price: 60, img: "https://www.easycookingwithmolly.com/wp-content/uploads/2024/03/mughlai-chicken-biryani-recipe-1.jpg" },
+                        { name: "Egg Biriyani ", desc: "A refreshing yogurt-based drink, blended with sugar.", price: 80, img: "https://palatesdesire.com/wp-content/uploads/2022/05/Egg-biryani-recipe@palates-desire.jpg" },
+                        { name: "mutton biriyani", desc: "Soft paneer discs soaked in chilled, creamy, .", price: 90, img: "https://paattiskitchen.com/wp-content/uploads/2023/03/kmc_20230323_230721-500x500.jpg?crop=1" }
+                    ]
+                }
+            ];
+           
+
+
+            // --- SELECTORS ---//
+            const imageSlider = document.querySelector('.image-slider');
+            const dotsContainer = document.querySelector('.dots-container');
+            const homeLink = document.getElementById('home-link');
+            const menuLink = document.getElementById('menu-link');
+            const ordersLink = document.getElementById('orders-link');
+            const servicesLink = document.getElementById('services-link');
+            const contactLink = document.getElementById('contact-link');
+            const mainContent = document.getElementById('main-content');
+            const ordersPage = document.getElementById('orders-page');
+            const servicesPage = document.getElementById('services-page');
+            const contactPage = document.getElementById('contact-page');
+            const menuContainer = document.querySelector('.menu-container');
+            const orderItemsContainer = document.getElementById('order-items-container');
+            const totalPriceEl = document.getElementById('total-price');
+            const cartCountEl = document.getElementById('cart-count');
+            const emptyCartMessage = document.getElementById('empty-cart-message');
+            const orderSummaryEl = document.querySelector('.order-summary');
+            const placeOrderBtn = document.querySelector('.place-order-btn');
+            const feedbackForm = document.getElementById('feedback-form');
+
+            let cart = JSON.parse(sessionStorage.getItem('cart')) || [];
+
+            // --- CAROUSEL LOGIC ---
+            const slides = document.querySelectorAll('.image-slider img');
+            let slideIndex = 0;
+            
+            slides.forEach((_, i) => {
+                const dot = document.createElement('span');
+                dot.classList.add('dot');
+                dot.addEventListener('click', () => currentSlide(i));
+                dotsContainer.appendChild(dot);
+            });
+            const dots = document.querySelectorAll('.dot');
+
+            function showSlide(n) {
+                slideIndex = n >= slides.length ? 0 : n < 0 ? slides.length - 1 : n;
+                imageSlider.style.transform = `translateX(-${slideIndex * 100}%)`;
+                dots.forEach(dot => dot.classList.remove('active'));
+                dots[slideIndex].classList.add('active');
+            }
+
+            function currentSlide(n) {
+                showSlide(slideIndex = n);
+            }
+
+            setInterval(() => showSlide(++slideIndex), 3000);
+            showSlide(slideIndex);
+
+            // --- PAGE NAVIGATION ---
+            function clearActiveLinks() {
+                homeLink.classList.remove('active-nav');
+                menuLink.classList.remove('active-nav');
+                ordersLink.classList.remove('active-nav');
+                servicesLink.classList.remove('active-nav');
+                contactLink.classList.remove('active-nav');
+            }
+
+            function showHomePage() {
+                mainContent.style.display = 'block';
+                ordersPage.style.display = 'none';
+                servicesPage.style.display = 'none';
+                contactPage.style.display = 'none';
+                clearActiveLinks();
+                homeLink.classList.add('active-nav');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+
+            function showOrdersPage() {
+                mainContent.style.display = 'none';
+                ordersPage.style.display = 'block';
+                servicesPage.style.display = 'none';
+                contactPage.style.display = 'none';
+                clearActiveLinks();
+                ordersLink.classList.add('active-nav');
+                renderOrderItems();
+            }
+
+            function showServicesPage() {
+                mainContent.style.display = 'none';
+                ordersPage.style.display = 'none';
+                servicesPage.style.display = 'block';
+                contactPage.style.display = 'none';
+                clearActiveLinks();
+                servicesLink.classList.add('active-nav');
+            }
+
+            function showContactPage() {
+                mainContent.style.display = 'none';
+                ordersPage.style.display = 'none';
+                servicesPage.style.display = 'none';
+                contactPage.style.display = 'block';
+                clearActiveLinks();
+                contactLink.classList.add('active-nav');
+            }
+
+            homeLink.addEventListener('click', showHomePage);
+            ordersLink.addEventListener('click', showOrdersPage);
+            servicesLink.addEventListener('click', showServicesPage);
+            contactLink.addEventListener('click', showContactPage);
+
+            menuLink.addEventListener('click', () => {
+                mainContent.style.display = 'block';
+                ordersPage.style.display = 'none';
+                servicesPage.style.display = 'none';
+                contactPage.style.display = 'none';
+                clearActiveLinks();
+                menuLink.classList.add('active-nav');
+            });
+
+            // --- START: UPDATED MENU & CART LOGIC ---
+            function renderMenu() {
+                menuContainer.innerHTML = '';
+                let currentItemIndex = 0; // Keep a running index for all items
+
+                menuData.forEach(categoryObj => {
+                    // Create and append the category header
+                    const header = document.createElement('h3');
+                    header.className = 'menu-category-header';
+                    header.textContent = categoryObj.category;
+                    menuContainer.appendChild(header);
+
+                    // Render items in this category
+                    categoryObj.items.forEach(item => {
+                        const menuItemEl = document.createElement('div');
+                        menuItemEl.classList.add('menu-item');
+                        menuItemEl.innerHTML = `
+                            <img src="${item.img}" alt="${item.name}">
+                            <div class="menu-item-details">
+                                <h3>${item.name}</h3>
+                                <p>${item.desc}</p>
+                                <span class="price">₹${item.price.toFixed(2)}</span>
+                                <button class="order-btn" data-name="${item.name}">Order Now</button>
+                            </div>
+                        `;
+                        menuContainer.appendChild(menuItemEl);
+                    });
+                });
+            }
+
+            menuContainer.addEventListener('click', (e) => {
+                if (e.target.classList.contains('order-btn')) {
+                    const itemName = e.target.dataset.name;
+                    // Find the full item object from the original data
+                    let selectedItem = null;
+                    for (const category of menuData) {
+                        const foundItem = category.items.find(item => item.name === itemName);
+                        if (foundItem) {
+                            selectedItem = foundItem;
+                            break;
+                        }
+                    }
+                    if(selectedItem) {
+                        addToCart(selectedItem);
+                    }
+                }
+            });
+            // --- END: UPDATED MENU & CART LOGIC ---
+
+            function addToCart(item) {
+                cart.push(item);
+                sessionStorage.setItem('cart', JSON.stringify(cart));
+                updateCartCount();
+                alert(`${item.name} has been added to your order!`);
+            }
+
+            function renderOrderItems() {
+                orderItemsContainer.innerHTML = '';
+                if (cart.length === 0) {
+                    emptyCartMessage.style.display = 'block';
+                    orderSummaryEl.style.display = 'none';
+                } else {
+                    emptyCartMessage.style.display = 'none';
+                    orderSummaryEl.style.display = 'block';
+                    cart.forEach((item, index) => {
+                        const orderItemEl = document.createElement('div');
+                        orderItemEl.classList.add('order-item');
+                        orderItemEl.innerHTML = `
+                            <img src="${item.img}" alt="${item.name}">
+                            <div class="order-item-details">
+                                <h3>${item.name}</h3>
+                                <p class="price">₹${item.price.toFixed(2)}</p>
+                            </div>
+                            <button class="remove-btn" data-index="${index}">Remove</button>
+                        `;
+                        orderItemsContainer.appendChild(orderItemEl);
+                    });
+                }
+                updateTotalPrice();
+            }
+            
+            orderItemsContainer.addEventListener('click', (e) => {
+                if(e.target.classList.contains('remove-btn')) {
+                    const itemIndex = parseInt(e.target.dataset.index);
+                    removeFromCart(itemIndex);
+                }
+            });
+            
+            function removeFromCart(index) {
+                cart.splice(index, 1);
+                sessionStorage.setItem('cart', JSON.stringify(cart));
+                updateCartCount();
+                renderOrderItems();
+            }
+
+            function updateTotalPrice() {
+                const total = cart.reduce((sum, item) => sum + item.price, 0);
+                totalPriceEl.textContent = `₹${total.toFixed(2)}`;
+            }
+            
+            function updateCartCount() {
+                cartCountEl.textContent = cart.length;
+            }
+            
+            placeOrderBtn.addEventListener('click', () => {
+                if(cart.length > 0) {
+                    alert('Thank you for your order! It has been placed successfully.');
+                    cart = [];
+                    sessionStorage.removeItem('cart');
+                    updateCartCount();
+                    renderOrderItems();
+                } else {
+                    alert('Your cart is empty. Please add items before placing an order.');
+                }
+            });
+            
+            // --- FEEDBACK FORM LOGIC ---
+            feedbackForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                alert('Thank you for your feedback!');
+                feedbackForm.reset();
+            });
+
+            // --- INITIALIZE APP ---
+            renderMenu();
+            updateCartCount();
+        });
+    </script>
+</body>
+</html>

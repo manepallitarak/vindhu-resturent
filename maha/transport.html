@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Transport Calculator - Mahalakshmi Bricks</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f4;
+            color: #333;
+            line-height: 1.6;
+        }
+        h1, h2 {
+            color: #2E7D32; /* Dark Green */
+        }
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: #00f204;
+            padding: 0.5rem 2rem;
+            position: sticky; top: 0; z-index: 1000;
+        }
+        .logo-image { height: 120px; }
+        .nav-links { list-style: none; display: flex; margin: 0; padding: 0; }
+        .nav-links li { padding: 0 10px; }
+        .nav-links a {
+            display: inline-block; background-color: #FF9800; color: white;
+            text-decoration: none; font-size: 1.1rem; font-weight: bold;
+            padding: 10px 20px; border-radius: 5px;
+            transition: background-color 0.3s; border: none;
+        }
+        .nav-links a:hover { background-color: #F57C00; }
+        .content-container {
+            padding: 2rem;
+            max-width: 1000px;
+            margin: 2rem auto;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+        h1 { text-align: center; margin-bottom: 2rem; }
+        .calculator-layout {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+        }
+        .map-container, .calculator-container {
+            flex: 1;
+            min-width: 300px;
+        }
+        #map {
+            height: 400px;
+            width: 100%;
+            border-radius: 8px;
+            background-color: #e0e0e0;
+        }
+        .input-group { margin-bottom: 1.5rem; }
+        .input-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: #555;
+        }
+        .input-group input {
+            width: 100%;
+            padding: 12px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+            box-sizing: border-box;
+            font-size: 1rem;
+        }
+        .btn {
+            display: block;
+            width: 100%;
+            padding: 15px;
+            background-color: #FF9800;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: bold;
+            font-size: 1.1rem;
+            border: none;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        .btn:hover { background-color: #F57C00; }
+        #result {
+            margin-top: 2rem;
+            padding: 1.5rem;
+            background-color: #E8F5E9; /* Light Green */
+            border-left: 5px solid #2E7D32; /* Dark Green */
+            border-radius: 5px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            text-align: center;
+            display: none; /* Hidden by default */
+        }
+        footer {
+            background-color: #2E7D32;
+            color: white;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 3rem;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <nav class="navbar">
+            <img src="img-maha/Gemini_Generated_Image_xtc4mlxtc4mlxtc4-removebg-preview.png" alt="Mahalakshmi Bricks Logo" class="logo-image">
+            <ul class="nav-links">
+                <li><a href="/">Home</a></li>
+                <li><a href="/#products">Our Bricks</a></li>
+                <li><a href="/#calculator">Calculator</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="content-container">
+        <h1>Transport Cost Calculator</h1>
+        <div class="calculator-layout">
+
+            <div class="map-container">
+                <h2>Our Location</h2>
+                <div id="map"></div>
+                <p style="text-align:center; font-style:italic; color:#777; margin-top:1rem;">
+                    Map showing our location. Enter your address below to calculate the route.
+                </p>
+            </div>
+
+            <div class="calculator-container">
+                <h2>Calculate Your Delivery Cost</h2>
+                <p>Enter your destination address to find the distance and estimate the transport cost.</p>
+                <div class="input-group">
+                    <label for="destination">Your Delivery Address:</label>
+                    <input type="text" id="destination" placeholder="e.g., Main Road, Kakinada, Andhra Pradesh">
+                </div>
+                <button class="btn" onclick="calculateRoute()">Calculate Transport Cost</button>
+                <div id="result"></div>
+            </div>
+        </div>
+    </main>
+
+    <footer id="contact">
+        <p>&copy; 2025 Mahalakshmi Bricks. All rights reserved.</p>
+        <p>Contact us: contact@mahalakshmibricks.com</p>
+    </footer>
+
+    <script async defer
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d8571.590502034216!2d81.87389946412459!3d16.645669804350874!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a37e900400ffac9%3A0xd01d932acf5b608a!2sMaha%20Lakshmi%20bricks!5e0!3m2!1sen!2sin!4v1761802069789!5m2!1sen!2sin">
+    </script>
+
+    <script>
+        let map;
+        let marker;
+        // Set the coordinates for Mahalakshmi Bricks (using a central location in Rajahmundry as an example)
+        const MAHALAKSHMI_BRICKS_LOCATION = { lat: 17.0005, lng: 81.8040 };
+
+        // 1. Initialize the map
+        function initMap() {
+            map = new google.maps.Map(document.getElementById('map'), {
+                center: MAHALAKSHMI_BRICKS_LOCATION,
+                zoom: 14
+            });
+
+            marker = new google.maps.Marker({
+                position: MAHALAKSHMI_BRICKS_LOCATION,
+                map: map,
+                title: 'Mahalakshmi Bricks'
+            });
+        }
+
+        // 2. Calculate the route and cost
+        function calculateRoute() {
+            const destination = document.getElementById('destination').value;
+            if (destination === "") {
+                alert("Please enter a destination address.");
+                return;
+            }
+
+            const directionsService = new google.maps.DirectionsService();
+            const directionsRenderer = new google.maps.DirectionsRenderer();
+            directionsRenderer.setMap(map);
+
+            directionsService.route({
+                origin: MAHALAKSHMI_BRICKS_LOCATION,
+                destination: destination,
+                travelMode: google.maps.TravelMode.DRIVING
+            }, (response, status) => {
+                if (status === 'OK') {
+                    directionsRenderer.setDirections(response);
+                    
+                    // Get distance in meters
+                    const distanceInMeters = response.routes[0].legs[0].distance.value;
+                    const distanceInKm = distanceInMeters / 1000;
+                    
+                    // Calculate cost
+                    // Cost is ₹500 for every 10 km block.
+                    // Math.ceil rounds up. So 11km / 10 = 1.1, Math.ceil(1.1) = 2. 2 * 500 = 1000.
+                    const cost = Math.ceil(distanceInKm / 10) * 500;
+
+                    // Display the result
+                    const resultDiv = document.getElementById('result');
+                    resultDiv.innerHTML = `
+                        Distance: <strong>${distanceInKm.toFixed(2)} km</strong><br>
+                        Estimated Transport Cost: <strong>₹${cost}</strong>
+                    `;
+                    resultDiv.style.display = 'block';
+
+                } else {
+                    alert('Could not calculate directions for the address: ' + destination + '. Reason: ' + status);
+                }
+            });
+        }
+    </script>
+</body>
+</html>

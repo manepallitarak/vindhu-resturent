@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mahalakshmi Bricks</title>
+    <style>
+        /* General Styling */
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f4;
+            color: #333;
+            line-height: 1.6;
+            scroll-behavior: smooth;
+        }
+
+        h1, h2, h3 {
+            color: #2E7D32; /* Dark Green */
+        }
+
+        /* --- STYLES FOR NAVIGATION --- */
+
+        /* 1. Top Navbar */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: #00f204; /* Bright Green */
+            padding: 0.5rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        .logo-image {
+            height: 120px;
+            width: auto;
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+            margin: 0;
+            padding: 0;
+        }
+
+        .nav-links li {
+            padding: 0 10px;
+        }
+
+        .nav-links a {
+            display: inline-block;
+            background-color: #00f204;
+            color: rgb(0, 0, 0);
+            text-decoration: none;
+            font-size: 1.1rem;
+            font-weight: bold;
+            padding: 10px 20px;
+            border-radius: 5px;
+            transition: background-color 0.3s, transform 0.2s;
+            border: none;
+        }
+
+        .nav-links a:hover {
+            background-color: #000000;
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        /* 2. Left Sidebar */
+        .sidebar-left {
+            position: fixed;
+            top: 136px; /* Height of the top navbar */
+            height: calc(100% - 136px);
+            width: 180px; /* Width of the sidebar */
+            background-color: #2E7D32; /* Dark Green */
+            padding-top: 25px;
+            z-index: 900;
+            left: 0;
+            overflow-y: auto; /* THIS LINE MAKES THE SIDEBAR SCROLLABLE */
+        }
+        
+        .sidebar-left h3 {
+            color: #FF9800; /* Orange title */
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        
+        .sidebar-left .list-separator {
+            margin-top: 30px; 
+        }
+
+        .sidebar-left ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .sidebar-left a {
+            color: white;
+            text-decoration: none;
+            display: block;
+            padding: 12px 20px;
+            font-size: 1rem;
+            transition: background-color 0.3s;
+        }
+
+        .sidebar-left a:hover {
+            background-color: #000000;
+        }
+
+        /* Adjust main content to fit next to the left sidebar */
+        main {
+            margin-left: 180px; /* Match left sidebar width */
+            margin-right: 0; /* Removed right margin */
+        }
+        
+        /* --- END OF NAVIGATION STYLES --- */
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(255, 255, 255, 0.5), rgba(240, 70, 70, 0.5)), url("img-maha/Gemini_Generated_Image_xtc4mlxtc4mlxtc4-removebg-preview.png");
+            height: 60vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: #00f204;
+            background-repeat: no-repeat;
+        }
+
+        .hero-content h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            color: white;
+        }
+
+        .hero-content p {
+            font-size: 1.2rem;
+        }
+
+        /* Button Styling */
+        .btn {
+            display: inline-block;
+            padding: 12px 25px;
+            background-color: #FF9800;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            margin-top: 1.5rem;
+            font-weight: bold;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background-color: #000000;
+        }
+
+        /* Calculator Section */
+        .calculator-section {
+            padding: 4rem 2rem;
+            text-align: center;
+            background-color: #E8F5E9;
+        }
+
+        .calc-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        .calc-input {
+            margin-bottom: 1rem;
+            text-align: left;
+        }
+
+        .calc-input label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+
+        .calc-input input {
+            width: 100%;
+            padding: 10px;
+            border-radius: 5px;
+            border: 1px solid #cccccc;
+            box-sizing: border-box;
+        }
+
+        .calc-result {
+            margin-top: 1.5rem;
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: #2E7D32;
+        }
+
+        /* Products Section */
+        .products-section {
+            padding: 4rem 2rem;
+            text-align: center;
+        }
+
+        .product-grid {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            width: 320px;
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .product-card img {
+            max-width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 5px;
+            margin-bottom: 1rem;
+        }
+        
+        .product-card h3 {
+            margin-top: 0;
+        }
+
+        .product-details {
+            text-align: left;
+            margin: 1rem 0;
+            color: #555;
+            font-size: 0.9rem;
+        }
+
+        .product-details .price {
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: #2E7D32;
+            margin-top: 0.5rem;
+        }
+        
+        .product-card .btn {
+            width: 100%;
+            box-sizing: border-box;
+            margin-top: auto;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #2E7D32;
+            color: white;
+            text-align: center;
+            padding: 2rem;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <nav class="navbar">
+            <img src="img-maha/Gemini_Generated_Image_xtc4mlxtc4mlxtc4-removebg-preview.png" alt="Mahalakshmi Bricks Logo" class="logo-image">
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#products">Our Bricks</a></li>
+                <li><a href="#calculator">Calculator</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <nav class="sidebar-left">
+        <h3>Quick Links</h3>
+        <ul>
+            <li><a href="#products">All Products</a></li>
+            <li><a href="#">Special Offers</a></li>
+            <li><a href="#">Gallery</a></li>
+            <li><a href="#">About Us</a></li>
+            <li><a href="#">Blog</a></li>
+            <li><a href="#">Testimonials</a></li>
+        </ul>
+        
+        <h3 class="list-separator">Information</h3>
+        <ul>
+            <li><a href="dalivery.html">Delivery Info</a></li>
+            <li><a href="transport.html">transport</a></li>
+            <li><a href="#">FAQ</a></li>
+            <li><a href="#">Careers</a></li>
+            <li><a href="#">Privacy Policy</a></li>
+            <li><a href="#">Terms of Service</a></li>
+            <li><a href="#">Site Map</a></li>
+        </ul>
+    </nav>
+
+    <main>
+        <section id="home" class="hero">
+            <div class="hero-content">
+                <h1 style="color: #000000;">The Foundation of a Great Build</h1>
+                <p>High-quality bricks for every construction need.</p>
+                <a href="#products" class="btn">View Our Bricks</a>
+            </div>
+        </section>
+
+        <section id="products" class="products-section">
+            <h2>Our Bricks for Sale</h2>
+            <div class="product-grid">
+                <div class="product-card">
+                    <img src="img-maha/red-brick.avif" alt="Classic Red Clay Bricks">
+                    <h3>Classic Red Clay</h3>
+                    <p>Durable and timeless. Perfect for traditional housing and garden walls.</p>
+                    <div class="product-details">
+                        <p><strong>Size:</strong> 9cm (Height) x 4cm (Width)</p>
+                        <p class="price">&#8377;7 / brick</p>
+                        <p>note: minimum 10000 bricks buy</p>
+                    </div>
+                    <a href="#" class="btn">Buy Now</a>
+                </div>
+                <div class="product-card">
+                    <img src="img-maha/modern-bricks.jpg" alt="Modern Grey Engineering Bricks">
+                    <h3>Modern Grey Engineering</h3>
+                    <p>High strength and a sleek finish for contemporary designs and structures.</p>
+                    <div class="product-details">
+                        <p><strong>Size:</strong> 9cm (Height) x 4cm (Width)</p>
+                        <p class="price">&#8377;8.5 / brick</p>
+                        <p>note: minimum 10000 bricks buy</p>
+                    </div>
+                    <a href="#" class="btn">Buy Now</a>
+                </div>
+                <div class="product-card">
+                    <img src="img-maha/sandy-facing.jpg" alt="Sandy Facing Bricks">
+                    <h3>Sandy Facing Brick</h3>
+                    <p>A beautiful textured finish for feature walls and premium exteriors.</p>
+                     <div class="product-details">
+                        <p><strong>Size:</strong> 9cm (Height) x 4cm (Width)</p>
+                        <p class="price">&#8377;12 / brick</p>
+                        <p>note: minimum 10000 bricks buy</p>
+                    </div>
+                    <a href="#" class="btn">Buy Now</a>
+                </div>
+            </div>
+        </section>
+
+        <section id="calculator" class="calculator-section">
+            <h2>🧱 Brick Quantity Calculator</h2>
+            <p>Estimate the number of bricks you need for your project instantly! <br> (Based on our 9cm x 4cm brick size)</p>
+            <div class="calc-container">
+                <div class="calc-input">
+                    <label for="wall-length">Wall Length (meters):</label>
+                    <input type="number" id="wall-length" placeholder="e.g., 10">
+                </div>
+                <div class="calc-input">
+                    <label for="wall-height">Wall Height (meters):</label>
+                    <input type="number" id="wall-height" placeholder="e.g., 2.5">
+                </div>
+                <button id="calculate-btn" class="btn">Calculate</button>
+                <div id="result" class="calc-result"></div>
+            </div>
+        </section>
+    </main>
+
+    <footer id="contact">
+        <p>&copy; 2025 Mahalakshmi Bricks. All rights reserved.</p>
+        <p>Contact us: contact@mahalakshmibricks.com</p>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const calculateBtn = document.getElementById('calculate-btn');
+
+            if (calculateBtn) {
+                calculateBtn.addEventListener('click', () => {
+                    const length = parseFloat(document.getElementById('wall-length').value);
+                    const height = parseFloat(document.getElementById('wall-height').value);
+                    
+                    if (isNaN(length) || isNaN(height) || length <= 0 || height <= 0) {
+                        document.getElementById('result').innerText = "Please enter valid length and height.";
+                        return;
+                    }
+
+                    const brickAreaWithMortar = 0.05 * 0.10;
+                    const bricksPerSqMeter = 1 / brickAreaWithMortar;
+                    const wastageFactor = 1.10;
+                    const wallArea = length * height;
+                    const requiredBricks = wallArea * bricksPerSqMeter;
+                    const totalBricksWithWastage = Math.ceil(requiredBricks * wastageFactor);
+
+                    const resultDiv = document.getElementById('result');
+                    resultDiv.innerHTML = `
+                        Wall Area: <strong>${wallArea.toFixed(2)} m²</strong><br>
+                        Estimated Bricks Needed (including 10% wastage): <strong>${totalBricksWithWastage} bricks</strong>
+                    `;
+                });
+            }
+        });
+    </script>
+</body>
+</html>
